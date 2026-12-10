@@ -12,7 +12,7 @@ Maquina Atacante
    Maquina Alvo
   - Metasploitable 2, IP:192.168.56.103
 
-    Ambas as máquinas foram executadas no Oracle Virtual Box. Suas configurações de rede foram ajustadas para HOST-ONLY, assim isolando-as da interne. Em casos pontuais foi habilitado a rede NAT na maquina atacante para realizar testes de varredura de portas no servidor scanme.nmap.org
+    Ambas as máquinas foram executadas no Oracle Virtual Box. Suas configurações de rede foram ajustadas para HOST-ONLY, assim isolando-as da internet. Em casos pontuais foi habilitado a rede NAT na maquina atacante para realizar testes de varredura de portas no servidor scanme.nmap.org
 
 ## Ataque 1: Força Bruta no FTP
 Neste cenário, foi utilizada a ferramenta Medusa para descobrir as credenciais do serviço FTP da maquina alvo, a partir de WORDLISTs de usuário e senhas.
@@ -52,12 +52,11 @@ Após a varredura, os usuarios foram enumerados
 
 Com as informações de usuarios e possiveis senhas, hora de usar a estratégia chamada Password Spraying, que consiste em utilizar poucas combinações de senhas em inumeros usúarios, visando encontrar a senha mais vulneravel e então acessa-lo. Para isso, criei novas WORDLISTs com os novos dados enumerados de usuário e então rodei o ataque.
 
-criação WORDLISTs
+Criação WORDLISTs
 <img width="1920" height="1040" alt="Wordlist SMB" src="https://github.com/user-attachments/assets/fe90c235-1d3a-4997-9807-b4aa9e49b77a" />
 
 O próximo  passo é o comando: medusa -h 192.168.56.103 -U smb_users.txt -P senhas_spray.txt -M smbnt -T2 -T 50
 <img width="1920" height="1040" alt="Bruteforce SMB" src="https://github.com/user-attachments/assets/efd2e7e5-dd99-465a-a592-159b421b260b" />
 
-O comando achou as credenciais, foram testadas, e acessaram com sucesso o SMB, assim constantando vulnerabilidades de fato perigosas.
-
-
+O comando achou as credenciais,("usuário:msfadmin" e "senha: msfadmin")as quais foram testadas, e acessaram com sucesso o SMB, assim constantando vulnerabilidades de fato perigosas.
+<img width="1920" height="1040" alt="SmbAcessado" src="https://github.com/user-attachments/assets/ed0be727-e8db-4cc8-94e7-ba85c0d72f02" />
