@@ -41,3 +41,23 @@ O Resultado foi que a Medusa encontrou as credenciais
 
 E enfim acessei o Formulario
 <img width="1920" height="1040" alt="Acesso Desbloqueado" src="https://github.com/user-attachments/assets/3c8b1eba-3195-4433-916c-7a6393a36472" />
+
+##Ataque 3: SMB
+
+Para enumerar o SMB utilizei o comando : enum4linux -a 192.168.56.103 | tee enum4_output.txt. Esse comando além de enumerar, cria um arquivo txt que podemos acessar pelo comando: less enum4_output.txt
+<img width="1920" height="1040" alt="Enumerando SMB" src="https://github.com/user-attachments/assets/29427894-c8cb-469b-a354-7e459b4090f1" />
+
+Após a varredura, os usuarios foram enumerados
+<img width="1920" height="1040" alt="Lista de usuario SMB" src="https://github.com/user-attachments/assets/48975cb8-99b9-4cf1-83b3-1edd8c5f68e9" />
+
+Com as informações de usuarios e possiveis senhas, hora de usar a estratégia chamada Password Spraying, que consiste em utilizar poucas combinações de senhas em inumeros usúarios, visando encontrar a senha mais vulneravel e então acessa-lo. Para isso, criei novas WORDLISTs com os novos dados enumerados de usuário e então rodei o ataque.
+
+criação WORDLISTs
+<img width="1920" height="1040" alt="Wordlist SMB" src="https://github.com/user-attachments/assets/fe90c235-1d3a-4997-9807-b4aa9e49b77a" />
+
+O próximo  passo é o comando: medusa -h 192.168.56.103 -U smb_users.txt -P senhas_spray.txt -M smbnt -T2 -T 50
+<img width="1920" height="1040" alt="Bruteforce SMB" src="https://github.com/user-attachments/assets/efd2e7e5-dd99-465a-a592-159b421b260b" />
+
+O comando achou as credenciais, foram testadas, e acessaram com sucesso o SMB, assim constantando vulnerabilidades de fato perigosas.
+
+
