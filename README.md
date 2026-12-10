@@ -28,4 +28,16 @@ Então trouxe a Medusa para jogo, utilizei o comando de varredura,: medusa -h 19
 
 Por fim, realizei o Login com as credenciais obtidas no FTP
 <img width="1920" height="1040" alt="Acesso ao FTP server concluido" src="https://github.com/user-attachments/assets/feb11ddd-9c69-466e-8b47-cde77272bb30" />
-## Ataque 2:
+## Ataque 2: Força Bruta no Web
+Aqui o ataque foi realizado num formulario Web o qual era acessado assim: 192.168.56.103/dvwa/login.php. Fiz a mesma premissa de ataque do anterior, usando a Wordlists que já possuia. Porém,utilizamos o DEVTOOLS para entender como o formulario fazia sua requisição.
+<img width="1920" height="1040" alt="Verificando resultado da Request no Devtolols" src="https://github.com/user-attachments/assets/9dd85e1f-a71d-4628-a399-0c9022bacb16" />
+Um novo bruteforce foi realizado, porém o comando para formulario Web é o seguinte: 
+medusa -h 192.168.56.103 -U user.txt -P pass.txt -M http \
+-m PAGE:'username=^USER^&password=^PASS^&Login=Login'\
+-m 'FAIL=Login failed- t 6
+
+O Resultado foi que a Medusa encontrou as credenciais
+<img width="1920" height="1040" alt="Credenciais encontradas Web" src="https://github.com/user-attachments/assets/c5772043-abbd-45c9-adba-28625accc6f7" />
+
+E enfim acessei o Formulario
+<img width="1920" height="1040" alt="Acesso Desbloqueado" src="https://github.com/user-attachments/assets/3c8b1eba-3195-4433-916c-7a6393a36472" />
